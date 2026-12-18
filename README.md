@@ -1,6 +1,6 @@
 # Spring Boot 3 Quickstart Bundle
 
-20 independent mini-projects. Spring Boot 3.5.x, Java 21, Gradle (Groovy DSL), SQLite (`data/app.db`). Exception: 06 uses embedded MongoDB.
+27 independent mini-projects. Spring Boot 3.5.x, Java 21, Gradle (Groovy DSL), SQLite (`data/app.db`). Exceptions: 06 uses embedded MongoDB; 21-25 need Docker (Kafka, Redis, PostgreSQL, Testcontainers); 26 is MongoDB; 27 is an Angular front-end (`npm install && npm start`).
 
 No Gradle wrapper included: use a system Gradle. Run any project:
 
@@ -31,4 +31,10 @@ None of the projects have been built or run yet. Versions (Boot, sqlite-jdbc, jj
 | 18 | 18-actuator-observability | Actuator, Micrometer, custom health |
 | 19 | 19-scheduling-async-events | @Scheduled, @Async, transactional events |
 | 20 | 20-caching-testing | Caffeine cache, @DataJpaTest, @WebMvcTest |
-# SpringBoot3Apps
+| 21 | 21-kafka-docker | Spring Kafka (KRaft in Docker), REST -> topic -> @KafkaListener, key ordering |
+| 22 | 22-redis-docker | Spring Data Redis in Docker: @Cacheable with TTL, key-value, JSON |
+| 23 | 23-reactive-webflux-docker | WebFlux + R2DBC + PostgreSQL, Docker |
+| 24 | 24-testcontainers | Integration tests with Testcontainers (PostgreSQL, Redis, Kafka) |
+| 25 | 25-telegram-bot-manager | Telegram bots/channels management, news publishing, stats (RestClient) |
+| 26 | 26-mongo-bookstore | Bookstore on Spring Data MongoDB: dynamic filters, paging, orders, stats |
+| 27 | 27-bookstore-ui | Angular 20 + Tailwind 4 front-end for 26-mongo-bookstore |

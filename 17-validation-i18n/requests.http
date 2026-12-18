@@ -1,0 +1,29 @@
+### Valid create (English)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{"name":"Ann","email":"ann@example.com","age":30,"password":"Secret123"}
+
+### Invalid create, English messages
+POST http://localhost:8080/users
+Content-Type: application/json
+Accept-Language: en
+
+{"email":"bad","age":10,"password":"weak"}
+
+### Invalid create, Russian messages
+POST http://localhost:8080/users
+Content-Type: application/json
+Accept-Language: ru
+
+{"email":"bad","age":10,"password":"weak"}
+
+### Update group (only provided fields validated, name not required)
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+Accept-Language: ru
+
+{"age":12}
+
+### List
+GET http://localhost:8080/users

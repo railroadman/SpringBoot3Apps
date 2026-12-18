@@ -1,0 +1,29 @@
+### Create
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "Keyboard", "price": 49.90, "quantity": 10}
+
+### List
+GET http://localhost:8080/api/products
+
+### Get one
+GET http://localhost:8080/api/products/1
+
+### Update
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+
+{"name": "Keyboard v2", "price": 59.90, "quantity": 5}
+
+### Delete
+DELETE http://localhost:8080/api/products/1
+
+### Validation error (400)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "", "price": -1, "quantity": -5}
+
+### Not found (404)
+GET http://localhost:8080/api/products/999

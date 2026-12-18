@@ -1,0 +1,40 @@
+### Token for alice (read write)
+POST http://localhost:8080/token
+Content-Type: application/json
+
+{"username":"alice","password":"alice123"}
+
+> {% client.global.set("alice", response.body.access_token); %}
+
+### Token for bob (read only)
+POST http://localhost:8080/token
+Content-Type: application/json
+
+{"username":"bob","password":"bob123"}
+
+> {% client.global.set("bob", response.body.access_token); %}
+
+### Token with narrowed scope
+POST http://localhost:8080/token
+Content-Type: application/json
+
+{"username":"alice","password":"alice123","scope":"read"}
+
+### Who am I (alice)
+GET http://localhost:8080/me
+Authorization: Bearer {{alice}}
+
+### Read items (alice) -> 200
+GET http://localhost:8080/items
+Authorization: Bearer {{alice}}
+
+### Write items (alice) -> 200
+POST http://localhost:8080/items
+Authorization: Bearer {{alice}}
+
+### Write items (bob) -> 403
+POST http://localhost:8080/items
+Authorization: Bearer {{bob}}
+
+### No token -> 401
+GET http://localhost:8080/items

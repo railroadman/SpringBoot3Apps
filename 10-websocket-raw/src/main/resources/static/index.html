@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Raw WebSocket</title></head>
+<body>
+<input id="name" value="user1"> <button onclick="connect()">Connect</button>
+<button onclick="ws && ws.close()">Disconnect</button>
+<br><input id="msg" size="40"> <button onclick="send()">Send</button>
+<pre id="out" style="border:1px solid #ccc;height:300px;overflow:auto"></pre>
+<script>
+let ws;
+const out = document.getElementById('out');
+const print = t => { out.textContent += t + '\n'; out.scrollTop = out.scrollHeight; };
+function connect() {
+  const name = encodeURIComponent(document.getElementById('name').value);
+  ws = new WebSocket(`ws://${location.host}/ws?name=${name}`);
+  ws.onopen = () => print('[connected]');
+  ws.onmessage = e => print(e.data);
+  ws.onclose = () => print('[closed]');
+  ws.onerror = () => print('[error]');
+}
+function send() {
+  const m = document.getElementById('msg');
+  if (ws && ws.readyState === 1 && m.value) { ws.send(m.value); m.value = ''; }
+}
+document.getElementById('msg').addEventListener('keydown', e => e.key === 'Enter' && send());
+</script>
+</body>
+</html>

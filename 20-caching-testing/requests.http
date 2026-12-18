@@ -1,0 +1,31 @@
+@host = http://localhost:8080
+
+### create (admin)
+POST {{host}}/api/products
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+
+{"name": "Laptop", "price": 999.0}
+
+### get (user) - first call hits DB, next calls hit cache
+GET {{host}}/api/products/1
+Authorization: Basic dXNlcjp1c2Vy
+
+### list
+GET {{host}}/api/products
+Authorization: Basic dXNlcjp1c2Vy
+
+### update (admin) - @CachePut
+PUT {{host}}/api/products/1
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+
+{"name": "Laptop Pro", "price": 1299.0}
+
+### delete (admin) - @CacheEvict
+DELETE {{host}}/api/products/1
+Authorization: Basic YWRtaW46YWRtaW4=
+
+### evict all (admin)
+DELETE {{host}}/api/products/cache
+Authorization: Basic YWRtaW46YWRtaW4=

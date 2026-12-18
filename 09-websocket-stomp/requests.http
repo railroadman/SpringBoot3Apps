@@ -1,0 +1,2 @@
+### Last 50 messages (sending is done over STOMP, use the HTML client)
+GET http://localhost:8080/api/messages

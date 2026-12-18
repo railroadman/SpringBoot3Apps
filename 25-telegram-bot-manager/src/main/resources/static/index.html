@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Telegram Bot Manager</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; max-width: 960px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+  input, textarea { width: 100%; box-sizing: border-box; margin: 2px 0 8px; }
+  .ok { color: green; } .fail { color: red; }
+  pre { background: #f4f4f4; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Telegram Bot Manager</h1>
+
+<h2>Totals</h2>
+<pre id="totals">loading...</pre>
+<button onclick="refreshStats()">Refresh stats from Telegram</button>
+
+<h2>Bots</h2>
+<table id="bots"></table>
+
+<h2>Channels</h2>
+<table id="channels"></table>
+
+<h2>Send news</h2>
+<form id="news">
+  <input name="title" placeholder="Title" required>
+  <textarea name="body" rows="5" placeholder="Body" required></textarea>
+  <div id="channelBoxes"></div>
+  <label>Publish at (optional) <input type="datetime-local" name="publishAt"></label>
+  <button type="submit">Send</button>
+</form>
+<pre id="result"></pre>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+async function load() {
+  const s = await (await fetch('/api/stats')).json();
+  document.getElementById('totals').textContent = JSON.stringify(s.totals, null, 2);
+  document.getElementById('bots').innerHTML =
+    '<tr><th>ID</th><th>Name</th><th>Username</th><th>Status</th><th>Last error</th></tr>' +
+    s.bots.map(b => `<tr><td>${b.id}</td><td>${esc(b.name)}</td><td>@${esc(b.username)}</td>
+      <td class="${b.status === 'OK' ? 'ok' : 'fail'}">${b.status}</td><td>${esc(b.lastError)}</td></tr>`).join('');
+  document.getElementById('channels').innerHTML =
+    '<tr><th>ID</th><th>Title</th><th>Chat</th><th>Subscribers</th><th>Sent</th><th>Failed</th></tr>' +
+    s.channels.map(c => `<tr><td>${c.channelId}</td><td>${esc(c.title)}</td><td>${esc(c.chatId)}</td>
+      <td>${c.subscribers ?? '-'}</td><td>${c.sent}</td><td>${c.failed}</td></tr>`).join('');
+  document.getElementById('channelBoxes').innerHTML =
+    '<label><input type="checkbox" id="all" style="width:auto"> All channels</label><br>' +
+    s.channels.map(c => `<label><input type="checkbox" class="ch" value="${c.channelId}" style="width:auto">
+      ${esc(c.title || c.chatId)}</label><br>`).join('');
+}
+
+async function refreshStats() {
+  await fetch('/api/stats/refresh', {method: 'POST'});
+  load();
+}
+
+document.getElementById('news').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const payload = {
+    title: f.title.value,
+    body: f.body.value,
+    all: document.getElementById('all').checked,
+    channelIds: [...document.querySelectorAll('.ch:checked')].map(x => Number(x.value)),
+    publishAt: f.publishAt.value ? new Date(f.publishAt.value).toISOString() : null
+  };
+  const r = await fetch('/api/news', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)});
+  document.getElementById('result').textContent = JSON.stringify(await r.json(), null, 2);
+  load();
+});
+
+load();
+</script>
+</body>
+</html>

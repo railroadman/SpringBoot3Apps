@@ -1,0 +1,48 @@
+@host = http://localhost:8080
+# admin:admin123 = YWRtaW46YWRtaW4xMjM= ; manager:manager123 = bWFuYWdlcjptYW5hZ2VyMTIz ; user:user123 = dXNlcjp1c2VyMTIz
+
+### public - 200
+GET {{host}}/api/public
+
+### no credentials - 401 JSON
+GET {{host}}/api/user/hello
+
+### user -> user area 200
+GET {{host}}/api/user/hello
+Authorization: Basic dXNlcjp1c2VyMTIz
+
+### user -> manager area 403
+GET {{host}}/api/manager/hello
+Authorization: Basic dXNlcjp1c2VyMTIz
+
+### manager -> user area 200 (hierarchy)
+GET {{host}}/api/user/hello
+Authorization: Basic bWFuYWdlcjptYW5hZ2VyMTIz
+
+### manager -> admin area 403
+GET {{host}}/api/admin/hello
+Authorization: Basic bWFuYWdlcjptYW5hZ2VyMTIz
+
+### admin -> admin area 200
+GET {{host}}/api/admin/hello
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+### @PreAuthorize: manager 200, user 403
+GET {{host}}/api/reports
+Authorization: Basic bWFuYWdlcjptYW5hZ2VyMTIz
+
+### @Secured: admin 200, manager 403
+DELETE {{host}}/api/reports/1
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+### SpEL: own profile 200
+GET {{host}}/api/profile/user
+Authorization: Basic dXNlcjp1c2VyMTIz
+
+### SpEL: other profile 403 (admin would get 200)
+GET {{host}}/api/profile/admin
+Authorization: Basic dXNlcjp1c2VyMTIz
+
+### bad password - 401
+GET {{host}}/api/user/hello
+Authorization: Basic dXNlcjp3cm9uZw==

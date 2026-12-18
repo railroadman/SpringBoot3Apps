@@ -1,0 +1,46 @@
+@host = http://localhost:8080
+
+### alice lists docs (own private + own shared) -> 2
+GET {{host}}/documents
+Authorization: Basic YWxpY2U6cGFzcw==
+
+### bob lists docs (own private + alice shared) -> 2
+GET {{host}}/documents
+Authorization: Basic Ym9iOnBhc3M=
+
+### bob reads alice private -> 403
+GET {{host}}/documents/1
+Authorization: Basic Ym9iOnBhc3M=
+
+### bob reads alice shared -> 200
+GET {{host}}/documents/2
+Authorization: Basic Ym9iOnBhc3M=
+
+### bob updates alice shared -> 403
+PUT {{host}}/documents/2
+Authorization: Basic Ym9iOnBhc3M=
+Content-Type: application/json
+
+{"title":"hack","content":"x","shared":true}
+
+### alice updates own -> 200
+PUT {{host}}/documents/1
+Authorization: Basic YWxpY2U6cGFzcw==
+Content-Type: application/json
+
+{"title":"Alice private v2","content":"updated","shared":false}
+
+### alice creates -> 201
+POST {{host}}/documents
+Authorization: Basic YWxpY2U6cGFzcw==
+Content-Type: application/json
+
+{"title":"New","content":"hello","shared":false}
+
+### admin reads anything -> 200
+GET {{host}}/documents/3
+Authorization: Basic YWRtaW46cGFzcw==
+
+### alice deletes bob doc -> 403
+DELETE {{host}}/documents/3
+Authorization: Basic YWxpY2U6cGFzcw==

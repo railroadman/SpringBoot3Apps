@@ -1,0 +1,5 @@
+### Home (anonymous: shows login links)
+GET http://localhost:8080/
+
+### Protected resource redirects to login
+GET http://localhost:8080/oauth2/authorization/github

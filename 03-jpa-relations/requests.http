@@ -1,0 +1,5 @@
+### N+1 problem (many SQL statements)
+GET http://localhost:8080/api/books/n-plus-one
+
+### Fixed with @EntityGraph (1 SQL statement)
+GET http://localhost:8080/api/books/entity-graph

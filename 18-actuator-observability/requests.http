@@ -1,0 +1,36 @@
+### Create note (increments notes.created)
+POST http://localhost:8080/notes
+Content-Type: application/json
+X-Request-Id: demo-123
+
+{"text": "hello"}
+
+### List notes (records notes.list.time)
+GET http://localhost:8080/notes
+
+### Health (includes custom sqlite indicator)
+GET http://localhost:8080/actuator/health
+
+### Info
+GET http://localhost:8080/actuator/info
+
+### Metrics list
+GET http://localhost:8080/actuator/metrics
+
+### Custom counter
+GET http://localhost:8080/actuator/metrics/notes.created
+
+### Custom timer
+GET http://localhost:8080/actuator/metrics/notes.list.time
+
+### HTTP server metric
+GET http://localhost:8080/actuator/metrics/http.server.requests
+
+### Loggers: read and change level at runtime
+GET http://localhost:8080/actuator/loggers/demo
+
+###
+POST http://localhost:8080/actuator/loggers/demo
+Content-Type: application/json
+
+{"configuredLevel": "TRACE"}

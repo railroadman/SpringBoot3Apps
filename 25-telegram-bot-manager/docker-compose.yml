@@ -1,0 +1,11 @@
+services:
+  telegram-bot-manager:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # point to a mock instead of the real API if needed
+      TELEGRAM_API_BASE: https://api.telegram.org
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

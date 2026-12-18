@@ -1,0 +1,26 @@
+### Publish order (key = customer)
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{"orderId": "o-1", "customer": "alice", "amount": 10.50}
+
+### Same customer -> same partition, ordered
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{"orderId": "o-2", "customer": "alice", "amount": 20.00}
+
+### Another customer
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{"orderId": "o-3", "customer": "bob", "amount": 5.00}
+
+### Poison order -> 3 retries -> orders.DLT
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{"orderId": "o-bad", "customer": "fail", "amount": 1.00}
+
+### Stored events
+GET http://localhost:8080/events

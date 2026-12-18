@@ -1,0 +1,23 @@
+### First page (default size 5, sort id)
+GET http://localhost:8080/products
+
+### Page 2, size 3, sorted by price desc then name asc
+GET http://localhost:8080/products?page=1&size=3&sort=price,desc&sort=name,asc
+
+### Filter by name
+GET http://localhost:8080/products?q=product 1&size=4
+
+### Slice (no total count, has "last"/"first" only)
+GET http://localhost:8080/products/slice?page=0&size=10&sort=name,desc
+
+### Create (createdAt/updatedAt filled by auditing)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name": "New item", "price": 9.99}
+
+### Update (updatedAt changes, createdAt stays)
+PUT http://localhost:8080/products/1
+Content-Type: application/json
+
+{"name": "Renamed", "price": 1.50}

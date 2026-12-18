@@ -1,0 +1,29 @@
+### accounts (alice=100, bob=50 initially)
+GET http://localhost:8080/api/accounts
+
+### audit log
+GET http://localhost:8080/api/audit
+
+### 1a. normal transfer
+POST http://localhost:8080/api/transfer?from=alice&to=bob&amount=10
+
+### 1b. RuntimeException -> rolled back (balances unchanged)
+POST http://localhost:8080/api/transfer?from=alice&to=bob&amount=10&fail=true
+
+### 1c. insufficient funds -> rolled back
+POST http://localhost:8080/api/transfer?from=bob&to=alice&amount=100000
+
+### 2. checked exception, no rollbackFor -> COMMITTED despite 400
+POST http://localhost:8080/api/transfer/checked?from=alice&to=bob&amount=10
+
+### 3. checked exception with rollbackFor -> rolled back
+POST http://localhost:8080/api/transfer/checked?from=alice&to=bob&amount=10&rollbackFor=true
+
+### 4. REQUIRES_NEW audit: transfer rolled back, audit row stays
+POST http://localhost:8080/api/transfer/audited?from=alice&to=bob&amount=10&mode=requires-new
+
+### 5. REQUIRED audit: both rolled back, no audit row
+POST http://localhost:8080/api/transfer/audited?from=alice&to=bob&amount=10&mode=required
+
+### 6. self-invocation: REQUIRES_NEW ignored -> audit rolled back too
+POST http://localhost:8080/api/transfer/audited?from=alice&to=bob&amount=10&mode=self

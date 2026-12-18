@@ -1,0 +1,70 @@
+@host = http://localhost:8080
+
+### Register bot (verified via getMe)
+POST {{host}}/api/bots
+Content-Type: application/json
+
+{ "name": "News bot", "token": "123456:ABC-DEF" }
+
+### List bots
+GET {{host}}/api/bots
+
+### Bot health (live getMe)
+GET {{host}}/api/bots/1/health
+
+### Register channel (verified via getChat + getChatMember)
+POST {{host}}/api/channels
+Content-Type: application/json
+
+{ "botId": 1, "chatId": "@my_channel" }
+
+### List channels
+GET {{host}}/api/channels
+
+### Re-verify channel
+POST {{host}}/api/channels/1/verify
+
+### Send news to selected channels
+POST {{host}}/api/news
+Content-Type: application/json
+
+{ "title": "Hello", "body": "First <news> & more", "channelIds": [1] }
+
+### Send news to all channels
+POST {{host}}/api/news
+Content-Type: application/json
+
+{ "title": "Broadcast", "body": "To everyone", "all": true }
+
+### Scheduled news
+POST {{host}}/api/news
+Content-Type: application/json
+
+{ "title": "Later", "body": "Scheduled post", "all": true, "publishAt": "2030-01-01T10:00:00Z" }
+
+### News list / one / retry failed
+GET {{host}}/api/news
+
+###
+GET {{host}}/api/news/1
+
+###
+POST {{host}}/api/news/1/retry
+
+### Stats
+GET {{host}}/api/stats
+
+### Refresh stats now
+POST {{host}}/api/stats/refresh
+
+### Channel subscriber history
+GET {{host}}/api/channels/1/stats/history?limit=50
+
+### Health
+GET {{host}}/api/health
+
+### Delete channel / bot
+DELETE {{host}}/api/channels/1
+
+###
+DELETE {{host}}/api/bots/1

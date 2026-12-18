@@ -1,0 +1,28 @@
+@host = http://localhost:8080
+
+### all
+GET {{host}}/products
+
+### derived: by category
+GET {{host}}/products/category/electronics
+
+### derived: price range
+GET {{host}}/products/price-range?min=10&max=900
+
+### derived: paged search
+GET {{host}}/products/search?q=o&page=0&size=2
+
+### @Query JPQL
+GET {{host}}/products/in-stock?min=10
+
+### @Query native
+GET {{host}}/products/out-of-stock
+
+### Specifications
+GET {{host}}/products/filter?category=electronics&maxPrice=1000&inStock=true
+
+### interface projection
+GET {{host}}/products/summary/books
+
+### DTO projection
+GET {{host}}/products/dto

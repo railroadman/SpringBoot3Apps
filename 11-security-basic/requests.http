@@ -1,0 +1,23 @@
+### Public endpoint
+GET http://localhost:8080/public/hello
+
+### Register
+POST http://localhost:8080/register
+Content-Type: application/json
+
+{"username": "alice", "password": "secret123"}
+
+### Protected without credentials -> 401
+GET http://localhost:8080/api/me
+
+### Protected with HTTP Basic -> 200
+GET http://localhost:8080/api/me
+Authorization: Basic YWxpY2U6c2VjcmV0MTIz
+
+### Wrong password -> 401
+GET http://localhost:8080/api/me
+Authorization: Basic YWxpY2U6d3Jvbmc=
+
+### Role-restricted (needs ADMIN) -> 403 for alice
+GET http://localhost:8080/admin/x
+Authorization: Basic YWxpY2U6c2VjcmV0MTIz

@@ -1,0 +1,14 @@
+### Create order (commit -> EVENT_SYNC + AFTER_COMMIT audit rows)
+POST http://localhost:8080/orders?item=book
+
+### Create order that rolls back (only EVENT_SYNC row is rolled back too; no AFTER_COMMIT)
+POST http://localhost:8080/orders?item=broken&fail=true
+
+### Fire async job (returns immediately, result appears ~1s later)
+POST http://localhost:8080/async/report1
+
+### Scheduled + async results
+GET http://localhost:8080/results
+
+### Audit log
+GET http://localhost:8080/audit

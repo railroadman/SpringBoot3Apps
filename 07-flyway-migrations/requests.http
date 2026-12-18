@@ -1,0 +1,11 @@
+### Applied migrations
+GET http://localhost:8080/migrations
+
+### List products (seeded by V3)
+GET http://localhost:8080/products
+
+### Create product
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name": "Monitor", "priceCents": 15900, "category": "hardware"}

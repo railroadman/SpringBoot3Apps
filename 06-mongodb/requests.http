@@ -1,0 +1,23 @@
+### all
+GET http://localhost:8080/products
+
+### by category (derived query)
+GET http://localhost:8080/products/category/furniture
+
+### price range (@Query)
+GET http://localhost:8080/products/range?min=200&max=900
+
+### by tag
+GET http://localhost:8080/products/tag/portable
+
+### create
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name":"Monitor","category":"electronics","price":250,"tags":["work"]}
+
+### raise prices 10% (MongoTemplate updateMulti)
+POST http://localhost:8080/products/category/furniture/raise?percent=10
+
+### aggregation stats
+GET http://localhost:8080/products/stats

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot 3 Quickstarts - Index</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1c2330;--muted:#5d6878;--line:#dfe3ea;--accent:#2f6fed;--chip:#eaf0fe;--chipfg:#1f4fb8;--ok:#1b8a4b;--warn:#b45309;--warnbg:#fff3e0;--okbg:#e6f6ec}
+@media(prefers-color-scheme:dark){:root{--bg:#10141b;--card:#181d27;--fg:#e6e9ef;--muted:#9aa5b5;--line:#2a3140;--accent:#6b9bff;--chip:#223056;--chipfg:#a9c3ff;--ok:#5fd18b;--warn:#f5b266;--warnbg:#3a2a14;--okbg:#14301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 20px 12px;max-width:1200px;margin:0 auto}
+h1{margin:0 0 4px;font-size:26px}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);padding:12px 20px}
+.bar-in{max-width:1200px;margin:0 auto}
+input[type=search]{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+input[type=search]:focus{outline:2px solid var(--accent);border-color:transparent}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.filters small{color:var(--muted);margin-right:4px}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--chipfg);font-size:12px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+button.chip:hover{border-color:var(--accent)}
+button.chip.on{background:var(--accent);color:#fff}
+.opt{margin-left:auto;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center}
+main{max-width:1200px;margin:0 auto;padding:8px 20px 40px}
+h2{margin:28px 0 10px;font-size:19px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h2 span{color:var(--muted);font-weight:400;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;gap:10px;align-items:baseline}
+.num{font-weight:700;color:var(--accent);font-size:18px;min-width:28px}
+.card h3{margin:0;font-size:16px}
+.folder{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted)}
+.card p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.card ul{margin:0;padding-left:18px;color:var(--fg)}
+.card li{margin:1px 0;font-size:14px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:2px}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+pre{margin:0;padding:7px 9px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.dock{align-self:flex-start;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.dock.no{background:var(--okbg);color:var(--ok)}
+.dock.yes{background:var(--warnbg);color:var(--warn)}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+footer{max-width:1200px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Spring Boot 3 Quickstarts</h1>
+<p>25 small, focused projects. Java 21, Spring Boot 3.5, Gradle. Most use SQLite (<code>data/app.db</code>) so no external services are needed.</p>
+</header>
+<div class="bar"><div class="bar-in">
+<input id="q" type="search" placeholder="Search by number, name, topic, problem..." aria-label="Search projects" autofocus>
+<div class="filters" id="tags"></div>
+</div></div>
+<main id="out"></main>
+<footer>Run each project from its own folder. Gradle is installed locally (no wrapper). "No Docker" means the project is self-contained. Generated as a static page, no external resources.</footer>
+<script>
+var CATS=["Data / JPA","NoSQL & Messaging","WebSocket","Security","Web & Quality","Infra / Docker","Tools"];
+var RUN="gradle bootRun";
+var P=[
+{n:1,f:"01-rest-crud",c:"Web & Quality",t:"REST CRUD API",d:"CRUD REST API for a Product with Bean Validation and a global exception handler that returns RFC 7807 ProblemDetail errors. Persists to SQLite via JPA.",tags:["REST","Spring Web","Validation","ProblemDetail","JPA","SQLite"],pr:["Consistent JSON error format (400/404) instead of stack traces","Validating request bodies declaratively","Basic CRUD skeleton to copy from"],run:RUN},
+{n:2,f:"02-jpa-hibernate-basics",c:"Data / JPA",t:"JPA and Hibernate basics",d:"Shows @Entity, EntityManager (persist/find/remove, dirty checking), JPQL queries and entity lifecycle callbacks, which print to the console.",tags:["JPA","Hibernate","EntityManager","JPQL","Lifecycle callbacks","SQLite"],pr:["Understanding persistence context and dirty checking","Writing JPQL with params, aggregates and bulk updates","Knowing that bulk JPQL updates skip entity callbacks"],run:RUN},
+{n:3,f:"03-jpa-relations",c:"Data / JPA",t:"JPA relations, fetch types and N+1",d:"Author / Book / Tag model with OneToMany, ManyToOne and ManyToMany. Two endpoints compare a lazy N+1 load against an @EntityGraph load and report the SQL statement count.",tags:["JPA","Relations","Lazy loading","N+1","EntityGraph","Hibernate statistics","SQLite"],pr:["Spotting and fixing the N+1 select problem","Choosing LAZY over default EAGER for ManyToOne","Measuring SQL count (about 25 vs 1)"],run:RUN},
+{n:4,f:"04-spring-data-jpa",c:"Data / JPA",t:"Spring Data JPA queries",d:"Repository features on a Product: derived queries, @Query (JPQL and native), composable Specifications and interface/DTO projections.",tags:["Spring Data JPA","Derived queries","@Query","Specifications","Projections","SQLite"],pr:["Dynamic filtering without string-built queries","Fetching only needed columns with projections","Picking the right query style"],run:RUN},
+{n:5,f:"05-pagination-sorting",c:"Data / JPA",t:"Pagination, sorting and auditing",d:"Pageable endpoints comparing Page (with COUNT) and Slice (without), multi-field sorting, and JPA auditing that fills createdAt / updatedAt.",tags:["Pagination","Sorting","Page vs Slice","JPA auditing","Spring Data JPA","SQLite"],pr:["Avoiding the extra COUNT query on big tables","Safe client-driven sort and page params","Automatic created/updated timestamps"],run:RUN},
+{n:6,f:"06-mongodb",c:"NoSQL & Messaging",t:"Spring Data MongoDB",d:"@Document model with MongoRepository (derived and @Query) plus MongoTemplate for updateMulti and aggregation. Uses embedded Mongo by default; a profile switches to a real server.",tags:["MongoDB","Spring Data MongoDB","MongoTemplate","Aggregation","Embedded Mongo"],pr:["Trying Mongo without installing a server","Bulk updates and aggregation via MongoTemplate","Switching to a real MongoDB by profile"],run:RUN+" (first run downloads the Mongo binary)"},
+{n:7,f:"07-flyway-migrations",c:"Data / JPA",t:"Flyway migrations",d:"Versioned Flyway migrations (create table, add column and index, seed data) on SQLite. Hibernate only validates the schema (ddl-auto=validate).",tags:["Flyway","Migrations","Schema validation","JPA","SQLite"],pr:["Reproducible, versioned schema changes","Failing fast when entities and schema disagree","Stopping ddl-auto=update from altering production DBs"],run:RUN},
+{n:8,f:"08-transactions",c:"Data / JPA",t:"Transactions and rollback rules",d:"Bank transfer demo of @Transactional: rollback on runtime exceptions, checked-exception pitfall and rollbackFor, REQUIRED vs REQUIRES_NEW audit, and self-invocation bypassing the proxy.",tags:["@Transactional","Rollback","Propagation","REQUIRES_NEW","Proxy self-invocation","JPA","SQLite"],pr:["Checked exceptions silently committing","Audit rows lost on rollback","this.method() skipping the transactional proxy"],run:RUN},
+{n:9,f:"09-websocket-stomp",c:"WebSocket",t:"WebSocket chat with STOMP",d:"Chat over SockJS and STOMP with an in-memory broker on /topic and an @MessageMapping handler. Messages are saved in SQLite and a static HTML client loads history.",tags:["WebSocket","STOMP","SockJS","Message broker","@MessageMapping","SQLite"],pr:["Pub/sub messaging between browser tabs","Fallback transports via SockJS","Message history after a page reload"],run:RUN+", open http://localhost:8080 in two tabs"},
+{n:10,f:"10-websocket-raw",c:"WebSocket",t:"Raw WebSocket handler",d:"Plain Spring WebSocket chat using TextWebSocketHandler with a session registry, broadcast and a handshake interceptor that requires ?name=. Log persisted in SQLite.",tags:["WebSocket","TextWebSocketHandler","Handshake interceptor","Broadcast","SQLite"],pr:["Using WebSocket without STOMP overhead","Rejecting anonymous handshakes (HTTP 400)","Tracking connected sessions"],run:RUN+", open http://localhost:8080/"},
+{n:11,f:"11-security-basic",c:"Security",t:"Spring Security basics",d:"HTTP Basic and form login with a SecurityFilterChain bean, JPA UserDetailsService, BCrypt hashes, a register endpoint and public vs protected URLs.",tags:["Spring Security","HTTP Basic","Form login","BCrypt","UserDetailsService","SecurityFilterChain","SQLite"],pr:["Never storing plain-text passwords","Separating public, authenticated and ADMIN URLs","Database-backed users"],run:RUN},
+{n:12,f:"12-security-jwt",c:"Security",t:"Stateless JWT authentication",d:"Register, login and refresh endpoints issuing access (15 min) and refresh (7 days) JWTs with jjwt. A OncePerRequestFilter validates the Bearer access token.",tags:["JWT","jjwt","Refresh token","Stateless","OncePerRequestFilter","BCrypt","SQLite"],pr:["Session-less API authentication","Short access tokens plus refresh flow","Refresh tokens rejected as access tokens (typ claim)"],run:RUN},
+{n:13,f:"13-security-roles",c:"Security",t:"Roles, authorities and method security",d:"ADMIN/MANAGER/USER roles with URL rules, @PreAuthorize and @Secured, a RoleHierarchy bean and custom JSON 401/403 handlers, using HTTP Basic.",tags:["Roles","@PreAuthorize","@Secured","RoleHierarchy","Method security","HTTP Basic","SQLite"],pr:["Role inheritance without duplicating rules","JSON errors for 401/403 instead of HTML","Owner-or-admin checks via SpEL"],run:RUN},
+{n:14,f:"14-security-oauth2-login",c:"Security",t:"OAuth2 login (GitHub, Google)",d:"OAuth2 client login with GitHub and Google. A custom OAuth2UserService maps the provider user to a row in SQLite and the home page shows it.",tags:["OAuth2","OAuth2 Login","GitHub","Google","OAuth2UserService","SQLite"],pr:["Social login without handling passwords","Linking external identities to local users","Needs real client id/secret env vars for actual login"],run:RUN+", then open http://localhost:8080"},
+{n:15,f:"15-security-resource-server",c:"Security",t:"OAuth2 resource server with self-issued JWT",d:"One app both issues RS256 JWTs (Nimbus JwtEncoder, scope claim) and validates them as a resource server. Scopes map to SCOPE_* authorities.",tags:["OAuth2 Resource Server","JWT","RS256","Scopes","JwtDecoder","@PreAuthorize","SQLite"],pr:["Scope-based authorization (read/write)","Asymmetric signing instead of a shared secret","Note: RSA key is regenerated at each start"],run:RUN},
+{n:16,f:"16-security-method-acl",c:"Security",t:"Method-level ACL with PermissionEvaluator",d:"Owner-based document access using a custom PermissionEvaluator with hasPermission in @PostFilter, @PostAuthorize and @PreAuthorize.",tags:["PermissionEvaluator","@PostFilter","@PostAuthorize","ACL","Method security","HTTP Basic","SQLite"],pr:["Per-object permissions, not only per-role","Filtering lists to what the user may read","Centralizing access rules in one class"],run:RUN},
+{n:17,f:"17-validation-i18n",c:"Web & Quality",t:"Validation, custom constraints and i18n",d:"Bean Validation with a custom @StrongPassword, Create/Update validation groups, localized messages via Accept-Language (en, ru) and ProblemDetail errors with a field list.",tags:["Bean Validation","Custom constraint","Validation groups","i18n","Accept-Language","ProblemDetail","SQLite"],pr:["Different rules for create vs update","Localized error messages per request","Structured field errors for clients"],run:RUN},
+{n:18,f:"18-actuator-observability",c:"Infra / Docker",t:"Actuator and observability",d:"Actuator with a custom Micrometer Counter and Timer, a SQLite HealthIndicator, an InfoContributor, MDC request id logging and runtime log level changes.",tags:["Actuator","Micrometer","Metrics","HealthIndicator","MDC","Logging","SQLite"],pr:["Seeing app health and custom business metrics","Tracing a request through logs by id","Changing log levels without restart"],run:RUN},
+{n:19,f:"19-scheduling-async-events",c:"Infra / Docker",t:"Scheduling, async and events",d:"@Scheduled jobs (fixedRate and cron), @Async on a custom executor, @EventListener and @TransactionalEventListener(AFTER_COMMIT). Results and audit go to SQLite.",tags:["@Scheduled","Cron","@Async","Thread pool","Application events","@TransactionalEventListener","SQLite"],pr:["Running background work without blocking requests","Side effects only after a successful commit","Avoiding SQLite 'database is locked' (pool size 1)"],run:RUN},
+{n:20,f:"20-caching-testing",c:"Web & Quality",t:"Caching and testing showcase",d:"Spring Cache with Caffeine (@Cacheable, @CachePut, @CacheEvict) plus tests: @DataJpaTest, @WebMvcTest and @SpringBootTest with MockMvc and spring-security-test.",tags:["Caching","Caffeine","@Cacheable","Testing","@DataJpaTest","@WebMvcTest","MockMvc","Security","SQLite"],pr:["Cutting repeated DB reads","Choosing the right test slice","Verifying cache hits and evictions with a spy"],run:RUN+" (tests: gradle test)"},
+{n:21,f:"21-kafka-docker",c:"NoSQL & Messaging",t:"Kafka producer and consumer",d:"Spring Kafka producer and consumer with key-based ordering, retries plus a dead-letter topic and consumer groups. Consumed events are persisted to SQLite. Kafka runs in Docker (KRaft mode).",tags:["Kafka","Spring Kafka","Producer","Consumer","Consumer groups","Dead-letter topic","Retries","KRaft","Docker Compose","SQLite"],pr:["Per-key ordering of events","Poison messages parked in a DLT after retries","Scaling consumers with groups"],run:"docker compose up -d, then gradle bootRun",docker:true},
+{n:22,f:"22-redis-docker",c:"NoSQL & Messaging",t:"Spring Data Redis",d:"Redis usage patterns: cache with TTL, RedisTemplate, a rate limiter, pub/sub and a leaderboard on a sorted set (ZSET). Redis runs in Docker.",tags:["Redis","Spring Data Redis","RedisTemplate","Cache TTL","Rate limiter","Pub/Sub","ZSET","Docker Compose"],pr:["Expiring cached data automatically","Throttling clients per key","Real-time rankings without SQL sorting"],run:"docker compose up -d, then gradle bootRun",docker:true},
+{n:23,f:"23-reactive-webflux-docker",c:"Web & Quality",t:"Reactive WebFlux with R2DBC",d:"Non-blocking stack: WebFlux, Reactor Mono/Flux, R2DBC on Postgres, Server-Sent Events, WebClient and backpressure, tested with StepVerifier and WebTestClient. Postgres runs in Docker.",tags:["WebFlux","Reactor","Mono / Flux","R2DBC","PostgreSQL","SSE","WebClient","Backpressure","StepVerifier","WebTestClient","Docker Compose"],pr:["Serving many concurrent requests with few threads","Streaming data to clients with SSE","Testing reactive pipelines deterministically"],run:"docker compose up -d, then gradle bootRun",docker:true},
+{n:24,f:"24-testcontainers",c:"Infra / Docker",t:"Integration tests with Testcontainers",d:"Integration tests running real Postgres, Redis and Kafka in containers, wired with @ServiceConnection. Also runs the app against containers via bootTestRun.",tags:["Testcontainers","Integration tests","@ServiceConnection","PostgreSQL","Redis","Kafka","bootTestRun","Docker"],pr:["Testing against real services instead of mocks or H2","No manual connection config in tests","Same containers usable for local dev"],run:"gradle test (or gradle bootTestRun); Docker must be running",docker:true},
+{n:25,f:"25-telegram-bot-manager",c:"Tools",t:"Telegram bot manager",d:"Register Telegram bots and channels, send or schedule news through the Bot API and track delivery status with retry on HTTP 429. Takes statistics snapshots including subscriber counts and has a dashboard.",tags:["Telegram","Bot API","Scheduling","Retry 429","Statistics","Dashboard","REST"],pr:["Managing several bots and channels in one place","Surviving Telegram rate limits (429) with retries","Tracking delivery and subscriber growth. Note: bots cannot create channels, a human creates them and adds the bot"],run:RUN+" (needs a bot token from BotFather)"}
+];
+var sel={},qEl=document.getElementById("q"),out=document.getElementById("out"),tagsEl=document.getElementById("tags"),dockOnly=false;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}
+function allTags(){var m={};P.forEach(function(p){p.tags.forEach(function(t){m[t]=(m[t]||0)+1})});
+ return Object.keys(m).filter(function(t){return m[t]>=2}).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b)})}
+function buildTags(){var h="<small>Tags:</small>";
+ allTags().forEach(function(t){h+='<button class="chip'+(sel[t]?" on":"")+'" data-t="'+esc(t)+'">'+esc(t)+"</button>"});
+ h+='<span class="opt"><label><input type="checkbox" id="dk"'+(dockOnly?" checked":"")+'> Docker only</label><button class="chip" id="clr">Clear</button></span>';
+ tagsEl.innerHTML=h}
+function match(p){
+ var q=qEl.value.trim().toLowerCase();
+ if(dockOnly&&!p.docker)return false;
+ for(var t in sel){if(sel[t]&&p.tags.indexOf(t)<0)return false}
+ if(!q)return true;
+ var hay=(pad(p.n)+" "+p.f+" "+p.t+" "+p.d+" "+p.c+" "+p.tags.join(" ")+" "+p.pr.join(" ")).toLowerCase();
+ return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0})}
+function card(p){
+ return '<article class="card" id="p'+pad(p.n)+'"><div class="top"><span class="num">'+pad(p.n)+'</span><div><h3>'+esc(p.t)+'</h3><span class="folder">'+esc(p.f)+'</span></div></div>'
+ +'<p>'+esc(p.d)+'</p>'
+ +'<div class="lbl">Topics</div><div class="tags">'+p.tags.map(function(t){return '<span class="chip">'+esc(t)+"</span>"}).join("")+"</div>"
+ +'<div class="lbl">Problems it solves</div><ul>'+p.pr.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"
+ +'<div class="lbl">How to run</div><pre>cd '+esc(p.f)+" &amp;&amp; "+esc(p.run)+"</pre>"
+ +'<span class="dock '+(p.docker?"yes":"no")+'">'+(p.docker?"Docker required":"No Docker")+"</span></article>"}
+function render(){
+ var h="",total=0;
+ CATS.forEach(function(c){
+  var l=P.filter(function(p){return p.c===c&&match(p)});
+  if(!l.length)return;total+=l.length;
+  h+="<section><h2>"+esc(c)+' <span>('+l.length+')</span></h2><div class="grid">'+l.map(card).join("")+"</div></section>"});
+ out.innerHTML=h||'<div class="empty">No projects match.</div>'}
+tagsEl.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="clr"){sel={};qEl.value="";dockOnly=false}
+ else if(b.dataset.t){sel[b.dataset.t]=!sel[b.dataset.t]}
+ buildTags();render()});
+tagsEl.addEventListener("change",function(e){if(e.target.id==="dk"){dockOnly=e.target.checked;render()}});
+qEl.addEventListener("input",render);
+buildTags();render();
+</script>
+</body>
+</html>

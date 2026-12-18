@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>STOMP chat</title>
+<script src="/webjars/sockjs-client/1.5.1/sockjs.min.js"></script>
+<script src="/webjars/stomp-websocket/2.3.4/stomp.min.js"></script>
+</head>
+<body>
+<h3>STOMP chat</h3>
+<input id="name" value="user1" size="10">
+<input id="text" placeholder="message" size="40">
+<button onclick="send()">Send</button>
+<ul id="log"></ul>
+<script>
+function show(m) {
+  const li = document.createElement('li');
+  li.textContent = '[' + m.sentAt + '] ' + m.sender + ': ' + m.content;
+  document.getElementById('log').appendChild(li);
+}
+fetch('/api/messages').then(r => r.json()).then(l => l.forEach(show));
+const client = Stomp.over(new SockJS('/ws'));
+client.connect({}, () => client.subscribe('/topic/messages', f => show(JSON.parse(f.body))));
+function send() {
+  const t = document.getElementById('text');
+  client.send('/app/chat', {}, JSON.stringify({sender: document.getElementById('name').value, content: t.value}));
+  t.value = '';
+}
+document.getElementById('text').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+### Register
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{"username": "alice", "password": "secret123"}
+
+### Login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{"username": "alice", "password": "secret123"}
+
+> {% client.global.set("access", response.body.accessToken); client.global.set("refresh", response.body.refreshToken); %}
+
+### Protected endpoint
+GET http://localhost:8080/api/me
+Authorization: Bearer {{access}}
+
+### Refresh
+POST http://localhost:8080/auth/refresh
+Content-Type: application/json
+
+{"refreshToken": "{{refresh}}"}
+
+### No token -> 401
+GET http://localhost:8080/api/me

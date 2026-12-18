@@ -1,0 +1,35 @@
+### create
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name": "Laptop", "category": "electronics", "price": 1200.50}
+
+### create 2
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name": "Phone", "category": "electronics", "price": 800}
+
+### list
+GET http://localhost:8080/products
+
+### get
+GET http://localhost:8080/products/1
+
+### update (@PreUpdate)
+PUT http://localhost:8080/products/1
+Content-Type: application/json
+
+{"name": "Laptop Pro", "category": "electronics", "price": 1500}
+
+### JPQL search
+GET http://localhost:8080/products/search?category=electronics&minPrice=1000
+
+### JPQL aggregate
+GET http://localhost:8080/products/stats
+
+### JPQL bulk update (no callbacks)
+POST http://localhost:8080/products/raise?category=electronics&percent=10
+
+### delete (@PreRemove/@PostRemove)
+DELETE http://localhost:8080/products/2

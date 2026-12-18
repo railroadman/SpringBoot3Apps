@@ -1,0 +1,20 @@
+### Create product (publishes "product-created" to Kafka)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"name": "Laptop", "price": 999.90}
+
+### Get product (cached in Redis)
+GET http://localhost:8080/products/1
+
+### List products
+GET http://localhost:8080/products
+
+### Update product (evicts cache)
+PUT http://localhost:8080/products/1
+Content-Type: application/json
+
+{"name": "Laptop Pro", "price": 1299.00}
+
+### Delete product
+DELETE http://localhost:8080/products/1

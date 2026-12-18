@@ -1,0 +1,64 @@
+### search: filters + paging + sort
+GET http://localhost:8080/books?genre=sci-fi&minPrice=10&maxPrice=40&minYear=1950&inStock=true&size=10&sort=price,desc
+
+### full-text search (title + description)
+GET http://localhost:8080/books?q=dune shadow
+
+### by author substring, title substring, rating
+GET http://localhost:8080/books?author=asimov&title=of the&minRating=4
+
+### by author / isbn / top rated / low stock / years
+GET http://localhost:8080/books/author/herbert
+###
+GET http://localhost:8080/books/isbn/978-0-0000000-0
+###
+GET http://localhost:8080/books/top-rated
+###
+GET http://localhost:8080/books/low-stock?threshold=3
+###
+GET http://localhost:8080/books/published?from=1950&to=1970
+###
+GET http://localhost:8080/books/genres
+
+### create
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{"isbn":"111-1","title":"New Book","authors":["Me"],"genres":["sci-fi"],"publisher":"Tor","year":2024,"pages":200,"price":19.9,"stock":10,"rating":4.2,"language":"en","description":"hello"}
+
+### bulk insert (insertMany)
+POST http://localhost:8080/books/bulk
+Content-Type: application/json
+
+[{"isbn":"222-1","title":"Bulk A","authors":["X"],"genres":["classic"],"year":1999,"price":9,"stock":3},
+ {"isbn":"222-2","title":"Bulk B","authors":["Y"],"genres":["classic"],"year":2001,"price":11,"stock":4}]
+
+### import (bulk upsert by isbn)
+POST http://localhost:8080/books/import
+Content-Type: application/json
+
+[{"isbn":"222-1","title":"Bulk A v2","authors":["X"],"genres":["classic"],"year":1999,"price":10,"stock":9},
+ {"isbn":"333-1","title":"Imported","authors":["Z"],"genres":["history"],"year":2020,"price":15,"stock":1}]
+
+### stock +5 / -2, genre price raise
+PATCH http://localhost:8080/books/{{id}}/stock?delta=-2
+###
+POST http://localhost:8080/books/genre/classic/raise?percent=10
+
+### stats
+GET http://localhost:8080/books/stats/genres
+###
+GET http://localhost:8080/books/stats/authors?limit=5
+###
+GET http://localhost:8080/books/stats/price-buckets
+
+### order (atomic stock decrement, compensation on failure)
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{"customer":"bob","items":[{"bookId":"{{id}}","qty":2}]}
+
+###
+GET http://localhost:8080/orders/customer/bob
+###
+POST http://localhost:8080/orders/{{orderId}}/cancel

@@ -1,0 +1,49 @@
+@host = http://localhost:8080/api
+
+### 1. Cache: first call slow (~1s), second instant; TTL 60s
+GET {{host}}/products/1
+
+###
+GET {{host}}/products/1
+
+### Evict
+DELETE {{host}}/products/1/cache
+
+### 2. Key-value string
+PUT {{host}}/kv/string/greeting
+Content-Type: text/plain
+
+hello redis
+
+###
+GET {{host}}/kv/string/greeting
+
+### 2. Key-value JSON
+PUT {{host}}/kv/json/user1
+Content-Type: application/json
+
+{"name": "Ann", "age": 30}
+
+###
+GET {{host}}/kv/json/user1
+
+### 3. Rate limit (5 per 10s, then 429) - send repeatedly
+GET {{host}}/limited/ping
+
+### 4. Pub/Sub
+POST {{host}}/pubsub/publish
+Content-Type: text/plain
+
+hello subscribers
+
+###
+GET {{host}}/pubsub/received
+
+### 5. Leaderboard
+POST {{host}}/leaderboard/alice?points=50
+
+###
+POST {{host}}/leaderboard/bob?points=70
+
+###
+GET {{host}}/leaderboard/top?n=3

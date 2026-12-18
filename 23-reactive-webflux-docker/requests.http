@@ -1,0 +1,46 @@
+@host = http://localhost:8080
+
+### List
+GET {{host}}/products
+
+### Search
+GET {{host}}/products?name=key
+
+### Get one
+GET {{host}}/products/1
+
+### Not found (404 ProblemDetail)
+GET {{host}}/products/999
+
+### Create
+POST {{host}}/products
+Content-Type: application/json
+
+{"name": "Cable", "price": 5.25}
+
+### Invalid price (400)
+POST {{host}}/products
+Content-Type: application/json
+
+{"name": "Bad", "price": -1}
+
+### Delete
+DELETE {{host}}/products/1
+
+### SSE ticks
+GET {{host}}/stream/ticks
+
+### SSE products
+GET {{host}}/stream/products
+
+### Functional endpoint
+GET {{host}}/fn/hello
+
+### WebClient calls own endpoints
+GET {{host}}/demo/client
+
+### WebClient consumes own SSE
+GET {{host}}/demo/client-sse
+
+### Operators: flatMap, zip, retry, onErrorResume, limitRate
+GET {{host}}/demo/operators
